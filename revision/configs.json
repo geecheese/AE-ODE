@@ -1,0 +1,120 @@
+{
+  "1d_burgers": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      42,
+      123
+    ],
+    "data": "data/1d_burgers/burgers_shock.mat",
+    "dim": 8,
+    "hidden": 64,
+    "ae_epochs": 5000,
+    "ae_batch": 256,
+    "updates": 3000,
+    "batch": 32,
+    "weight_decay": 1e-06,
+    "dt": 0.010000000000000009,
+    "shape": [
+      256
+    ],
+    "format": "mat"
+  },
+  "2d_burgers": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "data": "data/2d_burgers/burgers2d_U_TCHW.npz",
+    "dim": 16,
+    "hidden": 128,
+    "ae_epochs": [
+      50,
+      150
+    ],
+    "ae_batch": 32,
+    "updates": 2000,
+    "batch": 1,
+    "weight_decay": 0.0,
+    "dt": 0.009999999776482582,
+    "shape": [
+      2,
+      32,
+      32
+    ],
+    "format": "npz"
+  },
+  "grayscott": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "data": "data/grayscott/grayscott_U_TCHW_T400.npz",
+    "dim": 16,
+    "hidden": 128,
+    "ae_epochs": [
+      50,
+      150
+    ],
+    "ae_batch": 32,
+    "updates": 2000,
+    "batch": 1,
+    "weight_decay": 0.0,
+    "dt": 20.0,
+    "shape": [
+      2,
+      64,
+      64
+    ],
+    "format": "npz"
+  },
+  "allencahn": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "data": "data/allencahn/C.npz",
+    "dim": 8,
+    "hidden": 64,
+    "ae_epochs": 5000,
+    "ae_batch": 256,
+    "updates": 3000,
+    "batch": 32,
+    "weight_decay": 1e-06,
+    "dt": 0.04,
+    "shape": [
+      128
+    ],
+    "format": "allencahn"
+  }
+}
