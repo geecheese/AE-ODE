@@ -9,9 +9,12 @@ venv/
 runs/
 artifacts*/
 outputs/
-revision/data/
-revision/batches/
+experiments/batches/
 *.npz
+# Keep the published reference datasets in version control.
+!**/data/2d_burgers/burgers2d_U_TCHW.npz
+!**/data/allencahn/C.npz
+!**/data/grayscott/grayscott_U_TCHW_T400.npz
 *.npy
 *.mat
 *.pt

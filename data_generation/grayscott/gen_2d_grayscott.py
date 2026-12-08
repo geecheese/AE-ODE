@@ -1,4 +1,4 @@
-# examples_2d/gen_2d_grayscott.py
+# data_generation/grayscott/gen_2d_grayscott.py
 #
 # Initial Gray-Scott 2D data generator for the existing AE-ROM pipeline.
 # Output matches the current 2D code contract:
@@ -16,7 +16,7 @@
 #   3) keep exact shape compatibility with train_ae2d.py / train_latent_ode2d.py / eval_strict_2d.py
 #
 # Example:
-#   python examples_2d/gen_2d_grayscott.py \
+#   python data_generation/grayscott/gen_2d_grayscott.py \
 #       --H 64 --W 64 --T 400 \
 #       --dt 1.0 --steps_per_snap 20 \
 #       --Du 0.16 --Dv 0.08 --F 0.060 --k 0.062 \

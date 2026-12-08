@@ -1,9 +1,9 @@
-# examples_2d/gen_2d_burgers.py
+# data_generation/burgers/gen_2d_burgers.py
 # Stable 2D viscous Burgers generator (periodic) with pseudo-spectral derivatives + 2/3 dealias + RK4.
 # Output: .npz with U (T,2,H,W), x, y, t
 #
 # Example:
-#   python examples_2d/gen_2d_burgers.py --H 32 --W 32 --T 100 --nu 0.05 --dt 0.002 --steps_per_snap 5 \
+#   python data_generation/burgers/gen_2d_burgers.py --H 32 --W 32 --T 100 --nu 0.05 --dt 0.002 --steps_per_snap 5 \
 #       --out artifacts_2d/burgers2d_U_TCHW.npz
 
 import argparse
