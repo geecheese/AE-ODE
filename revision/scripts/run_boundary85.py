@@ -155,7 +155,6 @@ def evaluate(case, u, time, dt, folder, output, device, diagnostics):
             valid = np.allclose(result["T"] + result["Xi"] + result["R"], result["epsilon"],
                                 atol=1e-12, rtol=1e-10)
             np.savez_compressed(output / f"{method}_diagnostics.npz", **result, closure_valid=valid)
-            print(f"{method}: float64 decomposition closure {'passed' if valid else 'failed'}")
 
 
 def smoke():
