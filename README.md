@@ -28,6 +28,32 @@ The profiles live in `revision/configs.json`. Paths below are relative to the re
 
 The archived 2D Burgers, Gray–Scott, and Allen–Cahn reference files are included at the paths above. The Gray–Scott file contains all 400 saved states, and the loader uses the first 100. For 1D Burgers, click the download link above and pass the downloaded file to the training or evaluation command with `--data`. You can also use `--data` to select a different input for any profile. Trained weights and frozen experiment outputs are separate inputs.
 
+## Pretrained weights
+
+The [pretrained weights release](https://github.com/geecheese/AE-ODE/releases/tag/pretrained-weights-v1) contains the final revision's matched runs. Each archive includes one frozen AE and three latent ODEs per seed (`latent_only`, `physical_only`, and `joint`). The manifest lists model and input checksums, normalization, and the archived physical errors for each run.
+
+| Profile | Download | Seeds |
+| --- | --- | --- |
+| `1d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/1d_burgers-weights.tar.gz) | 0–7, 42, 123 |
+| `2d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/2d_burgers-weights.tar.gz) | 0–9 |
+| `allencahn` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/allencahn-weights.tar.gz) | 0–9 |
+| `grayscott` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/grayscott-weights.tar.gz) | 0–9 |
+
+From the repository root after installing the dependencies, run this example to evaluate all three objectives for 2D Burgers, seed 0. The evaluator initializes at frame 85 and writes one NPZ per objective for frames 86–99. Reported relative L2 errors are fractions. CPU results can differ slightly from the archived CUDA evaluation.
+
+```sh
+case_id=2d_burgers
+release=https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1
+curl -fLO "$release/$case_id-weights.tar.gz"
+curl -fLO "$release/SHA256SUMS"
+awk -v file="$case_id-weights.tar.gz" '$2 == file' SHA256SUMS | sha256sum -c -
+tar -xzf "$case_id-weights.tar.gz"
+python revision/scripts/run_boundary85.py evaluate --case "$case_id" \
+  --models "weights/$case_id/seed0" --output "runs/$case_id-seed0-eval" --device cpu
+```
+
+To evaluate Allen–Cahn or Gray–Scott, set `case_id` to `allencahn` or `grayscott` and run the same block. For `1d_burgers`, also download the MAT file linked under [Data](#data) and append `--data burgers_shock.mat` to the evaluation command. Use a new output directory for each evaluation.
+
 ## Train and evaluate
 
 The following commands train one matched seed on Allen–Cahn and write a separate 14-step forecast and Jacobian diagnostics for each objective. Use fresh output directories.

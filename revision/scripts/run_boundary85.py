@@ -27,7 +27,8 @@ def input_data(case, source):
     else:
         with np.load(source, allow_pickle=False) as raw:
             if case["format"] == "allencahn":
-                u, t = raw["field"], raw["time"]
+                u = np.ascontiguousarray(raw["field"], dtype=np.float32)
+                t = raw["time"]
             else:
                 u, t = raw["U"], raw["t"]
         dt = float(t[1] - t[0])
