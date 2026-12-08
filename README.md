@@ -26,7 +26,7 @@ The profiles live in `revision/configs.json`. Paths below are relative to the re
 | `grayscott` | `revision/data/grayscott/grayscott_U_TCHW_T400.npz` | `U` (time × 2 × 64 × 64), `t` (spacing 20) |
 | `allencahn` | `revision/data/allencahn/C.npz` | `field` (time × 128), `time` (spacing 0.04) |
 
-The archived 2D Burgers, Gray–Scott, and Allen–Cahn reference files are included at the paths above. The Gray–Scott file contains all 400 saved states, and the loader uses the first 100. For 1D Burgers, click the download link above and pass the downloaded file to the training or evaluation command with `--data`. You can also use `--data` to select a different input for any profile. Trained weights and frozen experiment outputs are separate inputs.
+The archived 2D Burgers, Gray–Scott, and Allen–Cahn reference files are included at the paths above. The Gray–Scott file contains all 400 saved states, and the loader uses the first 100. For 1D Burgers, click the download link above and pass the downloaded file to the training or evaluation command with `--data`. You can also use `--data` to select a different input for any profile. Trained weights and reference per-run errors are available in the pretrained weights release.
 
 ## Pretrained weights
 
@@ -63,6 +63,6 @@ python revision/scripts/run_boundary85.py train --case allencahn --seed 0 --outp
 python revision/scripts/run_boundary85.py evaluate --case allencahn --models runs/allencahn-seed0 --output runs/allencahn-seed0-eval --jacobian
 ```
 
-Training uses the profile budgets and shares the AE, initial ODE weights and sampled starts across the three objectives. For a verified AE endpoint, pass its checkpoint with `--ae-checkpoint`. Both commands default to CUDA and accept `--device cpu`. Evaluation writes float32-mapped physical forecasts and relative L2 errors. With `--jacobian`, it also writes the float64 latent decomposition and a separate closure status. A failed closure check is reported as a failure. The archived Gray–Scott multiprecision adjudication is outside this entry point.
+Training uses the profile budgets and shares the AE, initial ODE weights and sampled starts across the three objectives. For a verified AE endpoint, pass its checkpoint with `--ae-checkpoint`. Both commands default to CUDA and accept `--device cpu`. Evaluation writes float32-mapped physical forecasts and relative L2 errors. With `--jacobian`, it also writes the float64 latent decomposition and a separate closure status. The archived Gray–Scott multiprecision adjudication is outside this entry point.
 
 The standalone entry point combines the final experiment's numerical routines with portable data loading, checkpoint handling, and eager training. The original repository's batch-history checks, distributed scheduling, and frozen report generation require unpublished archives and are outside this release. In particular, the original 2D Burgers runs reused verified AE checkpoints. A fresh AE fit here creates a new run.
