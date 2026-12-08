@@ -19,14 +19,14 @@ The smoke check exercises all four model shapes, the fixed-step map, differentia
 
 The profiles live in `revision/configs.json`. Paths below are relative to the repository root. Inputs must contain at least the first 100 uniformly spaced states, including the initialization at index 85. The code fits normalization and trains over indices 0–84, initializes once at index 85, and evaluates indices 86–99.
 
-| Profile | Default input | Required field and time keys |
+| Profile | Input file or download | Required field and time keys |
 | --- | --- | --- |
-| `1d_burgers` | `revision/data/1d_burgers/burgers_shock.mat` | `usol` (space × time, 256 spatial points), `t` (time vector, nominal spacing 0.01) [Download from Raissi et al. (PINNs)](https://raw.githubusercontent.com/maziarraissi/PINNs/master/appendix/Data/burgers_shock.mat) and save at the path shown. SHA-256: `f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf` |
+| `1d_burgers` | [Download `burgers_shock.mat` from PINNs (Raissi et al.)](https://raw.githubusercontent.com/maziarraissi/PINNs/master/appendix/Data/burgers_shock.mat) | `usol` (space × time, 256 spatial points), `t` (time vector, nominal spacing 0.01). SHA-256: `f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf` |
 | `2d_burgers` | `revision/data/2d_burgers/burgers2d_U_TCHW.npz` | `U` (time × 2 × 32 × 32), `t` (nominal spacing 0.01) |
 | `grayscott` | `revision/data/grayscott/grayscott_U_TCHW_T400.npz` | `U` (time × 2 × 64 × 64), `t` (spacing 20) |
 | `allencahn` | `revision/data/allencahn/C.npz` | `field` (time × 128), `time` (spacing 0.04) |
 
-The archived 2D Burgers, Gray–Scott, and Allen–Cahn reference files are included at the paths above. The Gray–Scott file contains all 400 saved states, and the loader uses the first 100. Download the 1D Burgers file separately using the link in the table. Use `--data` to select an input outside the default locations. Trained weights and frozen experiment outputs are separate inputs.
+The archived 2D Burgers, Gray–Scott, and Allen–Cahn reference files are included at the paths above. The Gray–Scott file contains all 400 saved states, and the loader uses the first 100. For 1D Burgers, click the download link above and pass the downloaded file to the training or evaluation command with `--data`. You can also use `--data` to select a different input for any profile. Trained weights and frozen experiment outputs are separate inputs.
 
 ## Train and evaluate
 
