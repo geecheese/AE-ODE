@@ -21,7 +21,7 @@ The profiles live in `experiments/configs.json`. Paths below are relative to the
 
 | Profile | Input file or download | Required field and time keys |
 | --- | --- | --- |
-| `1d_burgers` | [Download `burgers_shock.mat` from PINNs (Raissi et al.)](https://raw.githubusercontent.com/maziarraissi/PINNs/master/appendix/Data/burgers_shock.mat) | `usol` (space × time, 256 spatial points), `t` (time vector, nominal spacing 0.01). SHA-256: `f4d11e6798b8d29b6829984952b04adcc470d9bf70dd7e56c7985cd8e316c4bf` |
+| `1d_burgers` | [Download `burgers_shock.mat` from PINNs (Raissi et al.)](https://raw.githubusercontent.com/maziarraissi/PINNs/master/appendix/Data/burgers_shock.mat) | `usol` (space × time, 256 spatial points), `t` (time vector, nominal spacing 0.01) |
 | `2d_burgers` | `experiments/data/2d_burgers/burgers2d_U_TCHW.npz` | `U` (time × 2 × 32 × 32), `t` (nominal spacing 0.01) |
 | `grayscott` | `experiments/data/grayscott/grayscott_U_TCHW_T400.npz` | `U` (time × 2 × 64 × 64), `t` (spacing 20) |
 | `allencahn` | `experiments/data/allencahn/C.npz` | `field` (time × 128), `time` (spacing 0.04) |
