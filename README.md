@@ -32,14 +32,14 @@ Data generation scripts are in `data_generation/burgers/`, `data_generation/gray
 
 ## Pretrained weights
 
-The [pretrained weights release](https://github.com/geecheese/AE-ODE/releases/tag/pretrained-weights-v1) contains the final revision's matched runs. Each archive includes one frozen AE and three latent ODEs per seed (`latent_only`, `physical_only`, and `joint`). The manifest lists model and input checksums, normalization, and the archived physical errors for each run.
+Each archive in the [pretrained weights release](https://github.com/geecheese/AE-ODE/releases/tag/pretrained-weights-v1) contains ten training runs, each with one frozen AE and three latent ODE models. The manifest lists model and input checksums, normalization, and the archived physical errors for each run.
 
-| Profile | Download | Seeds |
-| --- | --- | --- |
-| `1d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/1d_burgers-weights.tar.gz) | 0–7, 42, 123 |
-| `2d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/2d_burgers-weights.tar.gz) | 0–9 |
-| `allencahn` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/allencahn-weights.tar.gz) | 0–9 |
-| `grayscott` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/grayscott-weights.tar.gz) | 0–9 |
+| Profile | Download |
+| --- | --- |
+| `1d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/1d_burgers-weights.tar.gz) |
+| `2d_burgers` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/2d_burgers-weights.tar.gz) |
+| `allencahn` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/allencahn-weights.tar.gz) |
+| `grayscott` | [Weights](https://github.com/geecheese/AE-ODE/releases/download/pretrained-weights-v1/grayscott-weights.tar.gz) |
 
 From the repository root after installing the dependencies, run this example to evaluate all three objectives for 2D Burgers, seed 0. The evaluator initializes at frame 85 and writes one NPZ per objective for frames 86–99. Reported relative L2 errors are fractions. CPU results can differ slightly from the archived CUDA evaluation.
 
